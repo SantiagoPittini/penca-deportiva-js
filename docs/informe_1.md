@@ -111,7 +111,7 @@
 
     Decidimos que fuese simple, intuitiva y fundamentalmente que no estuviese saturada de información, mostrando así únicamente lo necesario para cumplir las funcionalidades del sistema. El futbol es un deporte extenso en publico y la idea es que cualquier usuario pueda entender donde esta parado y que acciones puede realizar independientemente de su familiaridad con la aplicación o la tecnología.
     
-    Decidimos mantener un estilo minimalista que ayuda que el interfáz se vea limpia. Utilizando colores Blanco y Negro para dar un contraste elegante, simple y no saturar la visión del usuario. Nos inspriamos en la app "UBER" para la utilización de colores e interfaces minimalistas, cómodos y efectivos.
+    Decidimos mantener un estilo minimalista que ayuda que el interfáz se vea limpia. El wireframe no representa el producto final pero sirve para dar claridad del funcionamiento ideal de la app. Los colores y estilos se incorporan durante la fase de diseño de la app
 
     Nos pareció oportuno que el administrador pueda acceder al menú de creación de partidos mismamente en el menú de gestión de resultados para optimizar el acceso a las herramientas y evitar el tener que estar recorriendo distintas partes para acceder a herramientas del mismo carácter (ADMIN).
 * 
