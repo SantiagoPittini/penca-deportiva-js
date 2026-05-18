@@ -236,7 +236,7 @@ Funcionalidades nuevas:
 
 **Observaciones compartidas**
 
-- Ambas plataformas se centran en el posicionamiento de sus usuarios. Siendo la primera pantalla al acceder, la tabla de posiciones 
+- Ambas plataformas se centran en mostrar informacion sobre el posicionamiento de sus usuarios. Siendo la primera pantalla al acceder, la tabla de posiciones 
 - Ambas plataformas se utilizan de forma intuitiva desde movil, esto resulta más comodo para sus usuarios.
 
 **Conclusiones del análisis comparativo**
@@ -257,6 +257,66 @@ La ingeniería reversa, cruzada con los resultados de la encuesta, refuerza tres
 4. **Realizar una interfaz simple y mobile-first.** Scorecast esta pensada para usarse desde el celular, la mayoria de los usuarios pueden aprovechar las comodidades que presenta una app movil, como las notificaciones
 5. **Tabla de posiciones como pantalla principal.** Acorde a las ambas aplicaciones, la tabla es la pantalla mas importante para el usuario. Es importante que pueda ver su posicion de forma rapida y simple
 
+---
+
+## Verificación y Validación
+ 
+### Verificación
+ 
+La verificación buscó confirmar que los requisitos especificados sean correctos, completos y consistentes entre sí, antes de avanzar al diseño y desarrollo.
+ 
+**Revisión de requisitos entre pares**
+ 
+Ambos integrantes revisaron de forma independiente la lista de RF y RNF, luego compararon observaciones. Esta técnica permite detectar ambigüedades, solapamientos o requisitos que asumen conocimiento implícito. Como resultado de este proceso se identificaron y corrigieron los siguientes casos:
+ 
+- El RNF03 ("No se requiere login") entraba en contradicción con el RF01 ("El sistema debe contar con pantalla de registro y login"). Se resolvió aclarando que el login es necesario para distinguir roles (admin vs. participante), pero debe ser lo más liviano posible en términos de fricción.
+- El RF08 ("no permitir modificar pronóstico una vez comenzado el partido") estaba implícito en la descripción del UC02 pero no figuraba como requisito explícito. Se incorporó formalmente a la tabla de RF.
+**Checklist de trazabilidad RF → Use Case**
+ 
+Se construyó una tabla de trazabilidad para verificar que cada requisito funcional tenga al menos un caso de uso que lo cubra:
+ 
+| RF | Use Case que lo cubre |
+|---|---|
+| RF01 | UC01 (acceso a la app), UC02 (ingreso de pronóstico) |
+| RF02 | UC01 – Ver Fixture |
+| RF03 | UC02 – Ingresar Pronóstico |
+| RF04 | UC03 – Ver Tabla de Posiciones |
+| RF05 | UC01, UC02 – estado de partido visible en fixture y predicciones |
+| RF06 | UC04 – Registrar Resultado Real |
+| RF07 | UC02 – excepción 1 |
+| RF08 | UC02 – excepción 1 y 2 |
+| RF09 | UC03 – detalle de pronósticos vs. resultado |
+| RF10 | No cubierto por UC actual – pendiente de UC de notificaciones |
+| RF11 | No cubierto por UC actual – pendiente de UC de notificaciones |
+ 
+Los RF10 y RF11 quedaron identificados como pendientes de modelar en un caso de uso específico de notificaciones en la siguiente iteración.
+ 
+---
+ 
+### Validación
+ 
+La validación buscó confirmar que lo especificado responde a las necesidades reales de los usuarios, no solo a lo que el equipo asumió.
+ 
+**Validación con encuesta estructurada**
+ 
+Se realizó una encuesta a 4 perfiles de usuarios (detallada en la sección de Técnicas de Elicitación) que permitió validar o cuestionar las hipótesis iniciales del equipo:
+ 
+| Hipótesis inicial | Resultado de la validación |
+|---|---|
+| Los usuarios quieren una app con noticias relacionadas con el mundial | **Refutada.** Los 4 perfiles prefirieron algo práctico y funcional. |
+| El ranking es la pantalla más importante | **Confirmada.** Tres de los cuatro perfiles lo mencionaron espontáneamente. |
+| Un login largo y con muchos datos genera fricción y puede hacer que usuarios casuales abandonen | **Confirmada.** Los perfiles menos futboleros (personas 3 y 4) lo señalaron como barrera. |
+| Los usuarios necesitan notificaciones de goles en tiempo real | **Parcialmente refutada.** Solo quieren notificación del resultado final y del cierre de pronósticos. |
+| La separación de roles admin/participante es necesaria | **Confirmada.** El perfil técnico (persona 2) la consideró indispensable; el resto la valoró porque simplifica la vista del participante. |
+ 
+**Validación con prototipos (wireframes)**
+ 
+Los wireframes fueron presentados informalmente a dos de los cuatro encuestados (personas 1 y 3) para recoger feedback antes de cerrar la especificación. Las observaciones obtenidas fueron:
+ 
+- **Persona 1:** Consideró que el botón "Guardar" en cada partido de la pantalla de predicciones es claro y suficiente. Sugirió que el estado "CERRADO" sea visualmente más diferenciado (por ejemplo, con color gris o texto tachado) para que sea inmediato al ojo.
+- **Persona 3:** Preguntó qué pasa si no sabe nada de fútbol y no quiere elegir un marcador. Esto reforzó la decisión de evaluar un mecanismo de autocompletado aleatorio, identificado previamente en el análisis de ScoreCast.
+Ambas observaciones fueron incorporadas como mejoras a contemplar en la siguiente iteración del diseño.
+ 
 ---
 
 ## Especificación de Requerimientos
@@ -411,6 +471,82 @@ La ingeniería reversa, cruzada con los resultados de la encuesta, refuerza tres
 |---|---|---|
 | 1 | El organizador ingresa un valor no numérico en alguno de los campos de goles | El sistema muestra un mensaje de error y solicita corregir el valor antes de confirmar |
 
+---
+
+## Descripción del Trabajo Individual
+ 
+### Santiago Mechoso
+ 
+| Fecha | Actividad | Horas |
+|---|---|---|
+| Semana 1 | Relevamiento inicial: análisis de apps existentes (Supermatch, ScoreCast), toma de notas y documentación de hallazgos de ingeniería reversa | 3 hs |
+| Semana 1 | Preparación y realización de entrevistas a usuarios | 2 hs |
+| Semana 2 | Redacción de la sección de Técnicas de Elicitación (entrevistas, encuesta, ingeniería reversa) | 2 hs |
+| Semana 2 | Definición y redacción de Requisitos Funcionales y No Funcionales | 2 hs |
+| Semana 2 | Diseño de wireframes: pantalla de inicio, predicciones y tabla de posiciones | 3 hs |
+| Semana 3 | Redacción de User Stories | 1 hs |
+| Semana 3 | Revisión cruzada de RF/RNF con Santiago Pittini, resolución de contradicciones detectadas | 1.5 hs |
+| Semana 3 | Redacción de la sección de Verificación y Validación | 2 hs |
+| **Total** | | **16.5 hs** |
+ 
+### Santiago Pittini
+ 
+| Fecha | Actividad | Horas |
+|---|---|---|
+| Semana 1 | Configuración del repositorio en GitHub: estructura de ramas, convención de commits, README inicial | 2 hs |
+| Semana 1 | Diseño y aplicación de la encuesta a los 4 perfiles de usuario | 2 hs |
+| Semana 2 | Procesamiento y análisis de resultados de la encuesta | 1.5 hs |
+| Semana 2 | Redacción de Use Cases (UC01 a UC04) con secuencias normales y excepciones | 3 hs |
+| Semana 2 | Diseño de wireframes: panel de administración y popup de creación de partido | 2 hs |
+| Semana 3 | Redacción de la sección de Identificación de Interesados | 1 hs |
+| Semana 3 | Revisión cruzada de Use Cases con Santiago Mechoso | 1 hs |
+| Semana 3 | Armado y revisión final del informe | 2 hs |
+| **Total** | | **14.5 hs** |
+ 
+### Resumen por integrante
+ 
+| Integrante | Horas totales | Tareas clave |
+|---|---|---|
+| Santiago Mechoso | 16.5 hs | Investigación, elicitación, RF/RNF, wireframes usuario, verificación y validación |
+| Santiago Pittini | 14.5 hs | Repositorio, encuesta, Use Cases, wireframes admin, revisión final |
+| **Total equipo** | **31 hs** | |
+ 
+---
+ 
+## Reflexión
+ 
+### Dinámica de trabajo y comunicación
+ 
+El equipo de dos personas trabajó de forma completamente remota, coordinándose principalmente a través de Discord. Se estableció un canal de texto para compartir avances y dudas puntuales, y se realizaron llamadas cortas al inicio de cada semana para distribuir tareas y al final para revisar lo producido antes de integrarlo.
+ 
+La dinámica funcionó bien en términos generales: al ser solo dos integrantes, la comunicación fue directa y sin fricciones. No hubo necesidad de reuniones largas ni de herramientas de gestión complejas. El repositorio en GitHub actuó como punto de verdad compartido, y los Pull Requests hacia `dev` sirvieron como instancia de revisión informal antes de integrar cambios.
+ 
+### Dificultades y desafíos
+ 
+El principal desafío fue la coordinación del tiempo disponible: al tratarse de un proyecto universitario en paralelo con otras materias y compromisos, hubo momentos donde el avance fue desigual entre ambos integrantes. Esto generó algunas dependencias no planificadas, por ejemplo, que la redacción de los Use Cases dependía de tener los RF cerrados, lo que retrasó el inicio de esa tarea.
+ 
+Otro desafío fue la definición de los límites del sistema. La encuesta y las entrevistas abrieron necesidades que estaban fuera del alcance inicial (notificaciones, autocompletado de pronósticos, subgrupos de amigos), y fue necesario tomar decisiones explícitas sobre qué quedaba para una iteración futura en lugar de intentar cubrirlo todo en esta etapa.
+ 
+Finalmente, la redacción académica resultó más demandante de lo esperado. Trasladar decisiones de diseño que se tomaron de forma intuitiva a una justificación estructurada y trazable requirió varias revisiones.
+ 
+### Qué funcionó bien
+ 
+- La división de tareas fue clara desde el principio y cada integrante tuvo ownership sobre su área, lo que evitó duplicación de trabajo.
+- Realizar la encuesta con perfiles variados (fanático, técnico, casual, ocasional) fue una decisión acertada: los contrastes entre respuestas enriquecieron el análisis y evitaron diseñar solo para el usuario más obvio (el fanático de fútbol).
+- La ingeniería reversa sobre ScoreCast fue especialmente útil por el acceso directo a alguien involucrado en su desarrollo, lo que permitió obtener información de primera mano sobre decisiones de diseño y casos de uso reales.
+- Usar Conventional Commits desde el inicio del proyecto ordenó el historial de cambios y facilitó entender qué se hizo en cada momento sin necesidad de leer el código.
+### Qué no funcionó tan bien
+ 
+- No se estableció una fecha límite interna antes de la entrega real, lo que llevó a que varias secciones del informe se escribieran en la última semana con más presión de la necesaria.
+- La validación con wireframes fue informal y sobre pocos usuarios. Hubiera sido más valioso hacer una sesión estructurada con los 4 perfiles en lugar de mostrar los bocetos solo a dos de ellos.
+- En algunos momentos se avanzó en redacción antes de tener los requisitos completamente cerrados, lo que generó retrabajo al detectar inconsistencias (como la contradicción entre RNF03 y RF01).
+### Lecciones aprendidas
+ 
+- Cerrar los requisitos antes de avanzar a los casos de uso no es burocracia: es lo que evita el retrabajo. En esta iteración lo aprendimos de forma práctica.
+- Un equipo pequeño no necesita procesos pesados, pero sí necesita acuerdos mínimos: fechas internas, criterios de "listo" para cada entregable y una revisión cruzada antes de integrar.
+- La investigación con usuarios reales, incluso informal, aporta más valor que asumir lo que el usuario quiere. Las respuestas de la persona 3 (sin interés en fútbol) cambiaron decisiones concretas de diseño que no hubieran surgido si solo hubiéramos entrevistado a fanáticos.
+
+---
 
 ## Wireframes
 
