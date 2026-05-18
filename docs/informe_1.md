@@ -211,12 +211,51 @@ Se realizó una encuesta estructurada a 4 perfiles de usuarios con distintos niv
 
 Se analizaron dos aplicaciones existentes: la penca de Supermatch y [ScoreCast](https://scorecast.uy/), una penca marca blanca desarrollada por [Solcre](https://www.solcre.com/).
 
-**Objetivos:** identificar funcionalidades estándar y detectar fricciones en el flujo de uso.
+**Supermatch**
 
-**Conclusiones:**
-- Ambas requieren registro y login, necesario para poder identificar los resultado de cada uno y definir propiedad en las respuestas
-- La tabla de posiciones es la pantalla más consultada
-- Una interfaz simple y mobile-first es la demanda principal
+ Tiene una modalidad de apuesta donde el usuario paga $400 por participación para poder pronosticar resultados durante un campeonato completo. Esto cambia bastante el flujo en comparación con una penca informal entre amigos, pero resulta util el ver como diferentes empresas resuelven el problema y gestionan posibles ganacias a futuro, en caso de querer escalar el proyecto.
+
+Lo que nos parece relevante del flujo:
+
+- Requiere registro y saldo en cuenta, con medios de acreditación como tarjetas de crédito, pines y transferencias bancarias. Si bien el apartado de saldo y pagos no es relevante para nosotros, el registro si.
+- Cuenta con grupos de amigos, pero para que un grupo quede activo debe tener un mínimo de 10 participantes. Este requisito va en contra de nuestra propuesta, estamos apuntando para grupos de amigos, no siempre vamos a llegar a ese minimo. Sin embargo puede que este bueno considerarlo a futuro como posibilidad de crecimiento
+- El sistema de puntuación diferencia entre acertar el ganador (1 punto), la diferencia de goles (1 punto adicional) y el resultado exacto (3 puntos adicionales). Esta sistema nos parece una buena incorporación para la penca, hace que los resultados no sean tan monotonos y que exista la posibilidad de "remontar" en la tabla, haciendo que la gente que va perdiendo no abandone la penca por completo.
+- Notifica por mail los resultados no pronosticados antes del cierre. Es una buena notificacion para tener, de esta forma evitamos que a nuestros participantes "se les pase el cierre".
+
+**ScoreCast (Solcre)**
+
+Al tratarse de una plataforma desarrollada por un conocido del equipo, fue posible obtener información más detallada sobre su funcionamiento.
+
+ScoreCast es una plataforma orientada principalmente al segmento B2B: permite crear pencas corporativas personalizadas para empresas que buscan generar engagement con clientes y colaboradores durante torneos. Su foco comercial es distinto al de una penca informal, por lo que marca una diferencia de contexto importante.
+
+Funcionalidades nuevas:
+
+- La plataforma permite adaptar la dinámica a requerimientos específicos de cada organización. Un caso concreto: uno de sus clientes solicitó que los pronósticos pudieran completarse aleatoriamente con un solo clic, lo que aumentó la participación entre públicos menos futboleros, ideal para mantener un engagement alto y minimizar el tiempo de armado de pronosticos para aquellos que no les interesa tanto el mundial en si pero quieren una actividad entre amigos.
+- Algunas empresas integraron la penca con programas de fidelidad y otras habilitaron el acceso mediante cuentas corporativas. Estas integraciones están fuera del alcance del proyecto, pero evidencian que el acceso sin fricción es un patrón de diseño consolidado que reduce el abandono en el onboarding.
+- Permite incorporar competencias grupales además de individuales y modificar la dinámica de puntuación. Esta bueno para poder acotar los resultados entre amigos mas cercanos y motivar a los usuarios, aunque ya no compitan por el top 1, sirve como motivador saber que le voy ganando a x amigo.
+
+**Observaciones compartidas**
+
+- Ambas plataformas se centran en el posicionamiento de sus usuarios. Siendo la primera pantalla al acceder, la tabla de posiciones 
+- Ambas plataformas se utilizan de forma intuitiva desde movil, esto resulta más comodo para sus usuarios.
+
+**Conclusiones del análisis comparativo**
+
+| Aspecto | Supermatch | ScoreCast | Nuestra app |
+|---|---|---|---|
+| Registro obligatorio | Sí, con pago | Sí, cuenta corporativa | Sí, pero simplificado |
+| Tamaño mínimo de grupo | 10 participantes | Sin restricción (B2B) | Sin restricción |
+| Orientación | Apuestas reguladas | Empresas / marketing | Grupos informales |
+| Recordatorio de cierre | Vía email | No relevado | Como notificacion usando service-workers |
+| Participación casual | No contemplada | Autocompletado aleatorio | Autocompletado aleatorio |
+
+La ingeniería reversa, cruzada con los resultados de la encuesta, refuerza tres decisiones de diseño:
+
+1. **Reducir el onboarding al mínimo posible.** Ambas plataformas requieren registro completo.
+2. **No imponer mínimos de participantes.** El requisito de 10 personas de Supermatch excluye grupos pequeños como podemos tener en la consigna.
+3. **Evaluar un mecanismo de pronóstico rápido o aleatorio.** El autocompletado de ScoreCast demostró ser efectivo para incluir a usuarios sin interés en el fútbol, util para poder abarcar un mayor grupo de gente y hacer más interesante las pencas
+4. **Realizar una interfaz simple y mobile-first.** Scorecast esta pensada para usarse desde el celular, la mayoria de los usuarios pueden aprovechar las comodidades que presenta una app movil, como las notificaciones
+5. **Tabla de posiciones como pantalla principal.** Acorde a las ambas aplicaciones, la tabla es la pantalla mas importante para el usuario. Es importante que pueda ver su posicion de forma rapida y simple
 
 ---
 
@@ -226,14 +265,17 @@ Se analizaron dos aplicaciones existentes: la penca de Supermatch y [ScoreCast](
 
 | ID | Descripción | Prioridad |
 |---|---|---|
-| RF01 | El sistema debe mostrar el fixture del campeonato organizado por fases y fechas | Alta |
-| RF02 | El sistema debe permitir ingresar un pronóstico (marcador) para cada partido antes de que comience | Alta |
-| RF03 | El sistema debe calcular los puntos de cada participante según los resultados reales | Alta |
-| RF04 | El sistema debe mostrar una tabla de posiciones con el ranking actualizado | Alta |
-| RF05 | El sistema debe indicar el estado de cada partido: próximo, en curso o finalizado | Media |
-| RF06 | El sistema debe permitir al organizador registrar los resultados reales de los partidos | Alta |
-| RF07 | El sistema no debe permitir modificar un pronóstico una vez que el partido comenzó | Alta |
-| RF08 | El sistema debe mostrar el detalle de los pronósticos de un participante comparados con el resultado real | Media |
+| RF01 | El sistema debe contar con una pantalla de registro y login para identificar a los usuarios y sus roles | Alta |
+| RF02 | El sistema debe mostrar el fixture del campeonato organizado por fases y fechas | Alta |
+| RF03 | El sistema debe permitir ingresar un pronóstico (marcador) para cada partido antes de que comience | Alta |
+| RF04 | El sistema debe calcular los puntos de cada participante según los resultados reales | Alta |
+| RF05 | El sistema debe mostrar una tabla de posiciones con el ranking actualizado | Alta |
+| RF06 | El sistema debe indicar el estado de cada partido: próximo, en curso o finalizado | Media |
+| RF07 | El sistema debe permitir al organizador registrar los resultados reales de los partidos | Alta |
+| RF08 | El sistema no debe permitir modificar un pronóstico una vez que el partido comenzó | Alta |
+| RF09 | El sistema debe mostrar el detalle de los pronósticos de un participante comparados con el resultado real | Media |
+| RF10 | El sistema debe notificar al usuario previo al cierre de pronosticos | Baja |
+| RF11 | El sistema debe notificar los goles realizados al ser actualizados por el admin | Baja |
 
 ### Requerimientos No Funcionales
 
@@ -244,6 +286,7 @@ Se analizaron dos aplicaciones existentes: la penca de Supermatch y [ScoreCast](
 | RNF03 | No se requiere login ni contraseña de ningún tipo | Usabilidad |
 | RNF04 | La interfaz debe estar construida con Bootstrap 5 | Tecnología |
 | RNF05 | El código debe pasar el análisis estático de ESLint sin errores | Calidad |
+| RNF06 | El código debe pasar el análisis de la herramienta WAVE - Web Accessibility Evaluation Tool con A como minimo | Calidad |
 
 ---
 
