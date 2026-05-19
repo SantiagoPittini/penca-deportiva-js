@@ -34,6 +34,21 @@ Ejemplos:
 - `feat: agregar vista de fixture por fase`
 - `fix: corregir cálculo de puntos por resultado exacto`
 - `docs: actualizar especificación de requerimientos`
+### Comandos Git utilizados y justificación
+ 
+| Comando | Uso en el proyecto | Justificación |
+|---|---|---|
+| `git clone` | Clonar el repositorio al comenzar | Cada integrante partió de la misma base remota garantizando sincronía desde el inicio |
+| `git checkout -b feature/<nombre>` | Crear rama de feature desde `dev` | Aísla el desarrollo de cada funcionalidad sin afectar la rama de integración |
+| `git add -p` | Staging selectivo de cambios | Permite hacer commits por partes y significativos en lugar de commitear todo junto |
+| `git commit -m "<tipo>: <desc>"` | Registro de cambios con Conventional Commits | Historial que permite entender la evolución del proyecto |
+| `git push origin feature/<nombre>` | Publicar rama en GitHub | Habilita la apertura del Pull Request para revisión del otro integrante |
+| `git pull origin dev` | Actualizar rama local con cambios integrados | Mantiene las feature branches sincronizadas y reduce conflictos al hacer el merge final |
+| `git tag v---` | Etiquetar versiones del proyecto | Permite identificar el estado del código en cada checkpoint sin depender de los mensajes de commit |
+
+### Evidencia de la estructura
+><img width="2630" height="1434" alt="image" src="https://github.com/user-attachments/assets/fc20c531-dc0d-4855-a14c-b0a2fcc978d1" />
+><img width="1335" height="748" alt="Screenshot 2026-05-19 at 19 40 56" src="https://github.com/user-attachments/assets/93a1e1ce-350d-4858-aab0-cd46c3234b01" />
 
 ---
 
