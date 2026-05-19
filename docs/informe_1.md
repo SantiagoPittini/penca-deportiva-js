@@ -47,9 +47,7 @@ Ejemplos:
 | `git tag v---` | Etiquetar versiones del proyecto | Permite identificar el estado del código en cada checkpoint sin depender de los mensajes de commit |
 
 ### Evidencia de la estructura
-><img width="2630" height="1434" alt="image" src="https://github.com/user-attachments/assets/fc20c531-dc0d-4855-a14c-b0a2fcc978d1" />
-><img width="1335" height="748" alt="Screenshot 2026-05-19 at 19 40 56" src="https://github.com/user-attachments/assets/93a1e1ce-350d-4858-aab0-cd46c3234b01" />
-
+>[Imagenes](https://github.com/IngSoft-FIS-2026-1/proyecton4a-pittini-mechoso/issues/2)
 ---
 
 ## Identificación de Interesados
@@ -380,7 +378,7 @@ La priorización sigue el modelo **MoSCoW**: **Must have** (imprescindible para 
 ## MODELO ENTIDAD-RELACION
 
 <img width="745" height="432" alt="FIS MER" src="https://github.com/user-attachments/assets/ff34950d-0532-4227-be53-4a3e94839201" />
-
+> [Link](https://github.com/IngSoft-FIS-2026-1/proyecton4a-pittini-mechoso/issues/3)
 
 Diseñamos un Modelo Entidad-Relación (MER) fundamentado en las conclusiones de la fase de investigación. Este modelo nos permitió traducir los requerimientos del proyecto en una primera propuesta arquitectónica, definiendo de manera clara cómo se estructurarán y vincularán los datos clave dentro de la aplicación.
 
@@ -609,3 +607,4 @@ Finalmente, la redacción académica resultó más demandante de lo esperado. Tr
 
     - **Sin feed social ni noticias:** Los 4 perfiles eligieron la opción práctica y funcional sobre una experiencia tipo red social. Esta preferencia valida la arquitectura minimalista de los wireframes: tres tabs (Predicciones, Posiciones, Admin) y nada más. La ausencia de sección de noticias, comentarios o feed no es una omisión, sino una decisión fundamentada en los datos recogidos durante la investigación.
     
+> [Imagenes Wireframes bonus](https://github.com/IngSoft-FIS-2026-1/proyecton4a-pittini-mechoso/issues/4)
