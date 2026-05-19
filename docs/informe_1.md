@@ -479,28 +479,28 @@ Ambas observaciones fueron incorporadas como mejoras a contemplar en la siguient
  
 | Fecha | Actividad | Horas |
 |---|---|---|
-| Semana 1 | Relevamiento inicial: análisis de apps existentes (Supermatch, ScoreCast), toma de notas y documentación de hallazgos de ingeniería reversa | 3 hs |
-| Semana 1 | Preparación y realización de entrevistas a usuarios | 2 hs |
-| Semana 2 | Redacción de la sección de Técnicas de Elicitación (entrevistas, encuesta, ingeniería reversa) | 2 hs |
-| Semana 2 | Definición y redacción de Requisitos Funcionales y No Funcionales | 2 hs |
-| Semana 2 | Diseño de wireframes: pantalla de inicio, predicciones y tabla de posiciones | 3 hs |
-| Semana 3 | Redacción de User Stories | 1 hs |
-| Semana 3 | Revisión cruzada de RF/RNF con Santiago Pittini, resolución de contradicciones detectadas | 1.5 hs |
-| Semana 3 | Redacción de la sección de Verificación y Validación | 2 hs |
+| 19 de abril | Relevamiento inicial: análisis de apps existentes (Supermatch, ScoreCast), toma de notas y documentación de hallazgos de ingeniería reversa | 3 hs |
+| 21 de abril | Preparación y realización de entrevistas a usuarios | 2 hs |
+| 24 de abril | Redacción de la sección de Técnicas de Elicitación (entrevistas, encuesta, ingeniería reversa) | 2 hs |
+| 26 de abril | Definición y redacción de Requisitos Funcionales y No Funcionales | 2 hs |
+| 8 de mayo | Diseño de wireframes: pantalla de inicio, predicciones y tabla de posiciones | 3 hs |
+| 9 de mayo | Redacción de User Stories | 1 hs |
+| 10 de mayo | Revisión cruzada de RF/RNF con Santiago Pittini, resolución de contradicciones detectadas | 1.5 hs |
+| 15 de mayo | Redacción de la sección de Verificación y Validación | 2 hs |
 | **Total** | | **16.5 hs** |
  
 ### Santiago Pittini
  
 | Fecha | Actividad | Horas |
 |---|---|---|
-| Semana 1 | Configuración del repositorio en GitHub: estructura de ramas, convención de commits, README inicial | 2 hs |
-| Semana 1 | Diseño y aplicación de la encuesta a los 4 perfiles de usuario | 2 hs |
-| Semana 2 | Procesamiento y análisis de resultados de la encuesta | 1.5 hs |
-| Semana 2 | Redacción de Use Cases (UC01 a UC04) con secuencias normales y excepciones | 3 hs |
-| Semana 2 | Diseño de wireframes: panel de administración y popup de creación de partido | 2 hs |
-| Semana 3 | Redacción de la sección de Identificación de Interesados | 1 hs |
-| Semana 3 | Revisión cruzada de Use Cases con Santiago Mechoso | 1 hs |
-| Semana 3 | Armado y revisión final del informe | 2 hs |
+| 19 de abril | Configuración del repositorio en GitHub: estructura de ramas, convención de commits, README inicial | 2 hs |
+| 20 de abril | Diseño y aplicación de la encuesta a los 4 perfiles de usuario | 2 hs |
+| 23 de abril | Procesamiento y análisis de resultados de la encuesta | 1.5 hs |
+| 26 de abril | Redacción de Use Cases (UC01 a UC04) con secuencias normales y excepciones | 3 hs |
+| 9 de mayo | Diseño de wireframes: panel de administración y popup de creación de partido | 2 hs |
+| 11 de mayo | Redacción de la sección de Identificación de Interesados | 1 hs |
+| 15 de mayo | Revisión cruzada de Use Cases con Santiago Mechoso | 1 hs |
+| 16 de mayo | Armado y revisión final del informe | 2 hs |
 | **Total** | | **14.5 hs** |
  
 ### Resumen por integrante
