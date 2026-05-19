@@ -599,6 +599,9 @@ Finalmente, la redacción académica resultó más demandante de lo esperado. Tr
     
 ## MODELO ENTIDAD-RELACION
 
+<img width="745" height="432" alt="FIS MER" src="https://github.com/user-attachments/assets/ff34950d-0532-4227-be53-4a3e94839201" />
+
+
 Diseñamos un Modelo Entidad-Relación (MER) fundamentado en las conclusiones de la fase de investigación. Este modelo nos permitió traducir los requerimientos del proyecto en una primera propuesta arquitectónica, definiendo de manera clara cómo se estructurarán y vincularán los datos clave dentro de la aplicación.
 
 ### Restricciones No Estructurales
