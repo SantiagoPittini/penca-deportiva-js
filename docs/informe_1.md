@@ -553,27 +553,32 @@ Finalmente, la redacción académica resultó más demandante de lo esperado. Tr
 * Pantalla de Inicio:
     
     Es la pantalla inicial de la aplicación. Presenta un proceso de acceso simplificado con un diseño limpio, enfocándose en los campos para ingresar el usuario y la contraseña. Cuenta con dos botones principales, claros y directos, para iniciar sesión en el sistema o registrar una cuenta nueva.
-* 
+* <img width="390" height="884" alt="Pantalla de Inicio" src="https://github.com/user-attachments/assets/98947ae6-f476-4446-b28d-88f1c6cc2d98" />
+
 
 * Tabla de Posiciones
     
     Esta vista le permite al usuario seguir su rendimiento en el torneo. Se encuentra separada en dos secciones principales: la parte superior despliega la tabla de posiciones general, resaltando la ubicación del usuario actual, mientras que la sección inferior funciona como un registro histórico con los resultados oficiales ya confirmados.
-* 
+* <img width="392" height="919" alt="Tabla de Posiciones" src="https://github.com/user-attachments/assets/99aa6327-7388-4a7f-815e-acb17d7b9b36" />
+
 
 * Pantalla de Predicciones
 
     Es la vista principal de interacción para el usuario. Aquí se listan los partidos disponibles con un indicador de estado claro (abierto o cerrado). Los usuarios ingresan sus pronósticos numéricos en las casillas correspondientes y confirman su jugada mediante el botón de guardado, asegurando una carga de datos rápida y sin fricciones.
-* 
+* <img width="412" height="919" alt="Predicciones" src="https://github.com/user-attachments/assets/e128efd8-17d0-4b86-9f21-129865705202" />
+
 
 * Menú de gestión de partidos
 
     Es el panel de control con acceso exclusivo para el administrador. Desde aquí se gestiona la actualización de los resultados oficiales. Los encuentros se organizan por grupos para facilitar la visualización, permitiendo al administrador cargar los goles y confirmar los resultados de forma eficiente para que impacten en el ranking general. En el mismo también se encuentra la opción de Agregar partido, botón que nos guiará a otro menú.
-* 
+* <img width="390" height="885" alt="Gestión de partidos" src="https://github.com/user-attachments/assets/9fae53cd-0b6a-4b8c-b09c-d7d8a6238dca" />
+
 
 * Menú de Crear partido
     
     Se trata de una ventana emergente diseñada para agilizar la configuración de nuevos encuentros. El formulario es directo y solicita únicamente la información esencial para el sistema: los equipos que se enfrentan y la fecha con la hora del partido, optimizando el tiempo de gestión del administrador.
-* 
+* <img width="390" height="884" alt="Crear Partido" src="https://github.com/user-attachments/assets/d35298a1-3319-41dc-a2e2-7bedc0b1f3be" />
+
 
 * Decisiones y comentarios sobre los Wireframes
 
