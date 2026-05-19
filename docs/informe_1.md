@@ -596,3 +596,41 @@ Finalmente, la redacción académica resultó más demandante de lo esperado. Tr
     - **Panel de Admin separado:** La Persona 2 fue el único que mencionó la necesidad de gestionar competencias y confirmar resultados desde la propia app. Separar el rol de administrador en su propia pestaña evita contaminar la experiencia del usuario casual. El popup de "Nuevo Partido" con solo tres campos (equipo local, equipo visitante, fecha y hora) responde a la necesidad de que el flujo de administración sea rápido y directo.
 
     - **Sin feed social ni noticias:** Los 4 perfiles eligieron la opción práctica y funcional sobre una experiencia tipo red social. Esta preferencia valida la arquitectura minimalista de los wireframes: tres tabs (Predicciones, Posiciones, Admin) y nada más. La ausencia de sección de noticias, comentarios o feed no es una omisión, sino una decisión fundamentada en los datos recogidos durante la investigación.
+    
+## MODELO ENTIDAD-RELACION
+
+Diseñamos un Modelo Entidad-Relación (MER) fundamentado en las conclusiones de la fase de investigación. Este modelo nos permitió traducir los requerimientos del proyecto en una primera propuesta arquitectónica, definiendo de manera clara cómo se estructurarán y vincularán los datos clave dentro de la aplicación.
+
+### Restricciones No Estructurales
+
+    - dominio(Partido.Estado) = {´Pendiente´,´En Curso´,´Finalizado´}
+    - dominio(Participante.Rol) = {´Usuario base´,´Administrador´}
+    - En la entidad Partido, el Equipo 1 y el Equipo 2 debe de ser equipos distintos
+    - Los atributos goles 1 y goles 2 del resultado de un partidno no pueden ser negativos
+    - Un participante solo puede pronosticar un partido si su estado es ´Pendiente´
+    - Un participante solo puede crear un tornado y registrar resultado a un partido si su rol es ´Administrador´
+    - La cantidad de partidos en Campeonato debe ser mayor a 0.
+    - La fecha del partido que se registra debe de ser posterior a la fecha del momento en el que se esta registrando el partido.
+
+
+### R.N.
+
+| **Participante ( <u>Correo</u>, Nombre, Rol )** |
+|----------------------|
+| Primary Key (PK): Correo |
+
+| **Campeonato ( <u>Id</u>, Nombre, Cantidad_de_Partidos )** |
+|----------------------|
+| Primary Key (PK): Id |
+
+| **Partido ( <u>Id</u>, equipo_1, equipo_2, fecha, estado, id_Campeonato, Correo, goles1, goles2 )** |
+|----------------------|
+| Primary Key (PK): Id |
+| Foreign Key (FK): Correo -> Participante(Correo) |
+| Foreign Key (FK): id_Campeonato -> Campeonato(Id) |
+
+| **Pronostica ( <u>Correo, Id</u>, goles_1, goles_2, puntos)** |
+|----------------------|
+| Primary Key (PK): Correo, Id |
+| Foreign Key (FK): Correo -> Participante(Correo) |
+| Foreign Key (FK): Id -> Partido(Id) |
