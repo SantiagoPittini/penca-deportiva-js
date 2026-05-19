@@ -1,86 +1,4 @@
-# ESTE INFORME DEBE SER ENTREGADO POR GESTIÓN
-
 # Informe Académico 1
-
-## Repositorio Git
-
-* Explicar cómo organizaron el repositorio.
-* Describir la estrategia de branches usada (ej: `main`, `dev`, `feature/...`).
-* Incluir pautas de commits (ej: conventional commits).
-* Referenciar el README: qué contiene (objetivos, instrucciones de instalación, etc.).
-* Evidencia (capturas o enlaces) de la estructura.
-* Explicar y justificar que comandos de Git se utilizaron para el desarrollo del obligatorio
-
----
-
-## Investigación
-
-* Métodos de investigación utilizados y justificación de los métodos utilizados (ejemplo: entrevistas, encuestas, análisis documental, ingeniería reversa, personas de usuario, etc.)
-* Presentar los hallazgos clave que fundamentan el proyecto.
-* Justificar por qué la investigación respalda las decisiones de requisitos.
-* Mostrar que fue exhaustiva (varias fuentes, más de un método).
-
----
-
-
-## RF & RNF (Requisitos Funcionales y No Funcionales)
-
-* Listar claramente los **Requisitos Funcionales (RF)**: qué debe hacer el sistema.
-* Listar los **Requisitos No Funcionales (RNF)**: calidad, seguridad, rendimiento, usabilidad, restricciones de dominio, etc.
-* Priorizar los requisitos (ej: MoSCoW, numeración).
-* Asegurarse de que estén completos y sin ambigüedad.
-
----
-
-## User Stories & Use Cases
-
-* **User Stories (US):** Definidas con el formato *Como \[actor] quiero \[acción] para \[beneficio]*.
-* Incluir criterios **INVEST** (independientes, negociables, valiosos, estimables, pequeños, testeables).
-* Priorizar las US.
-* **Use Cases (UC):** Diagramas o descripciones con actores, escenarios principales y alternativos.
-* Incluir **bocetos de interfaz de usuario.**
-
----
-
-## Modelo de Dominio
-
-* Presentar un **Modelo Entidad-Relación (MER)** o **diagrama UML de clases**.
-* Definir los conceptos principales y sus relaciones.
-* Explicar brevemente cada entidad/concepto.
-
----
-
-## Verificación y Validación
-
-* **Verificación:** describir cómo comprobaron que los RF/RNF cumplen con lo especificado (revisiones, checklist, trazabilidad).
-* **Validación:** actividades con usuarios (feedback de encuestas, entrevistas, prototipos).
-* Mostrar resultados obtenidos y cómo influyeron en futuras mejoras al proyecto.
-
----
-
-## Descripción del Trabajo Individual
-
-* Detallar el trabajo de cada integrante:
-
-  * Fechas
-  * Actividades realizadas
-  * Participantes
-  * Cantidad de horas invertidas
-* Incluir un cuadro o tabla con el resumen por persona (horas totales, tareas clave).
-
----
-
-## Reflexión
-
-* Reflexionar como equipo sobre:
-
-  * Dinámica de trabajo y comunicación.
-  * Dificultades y desafíos encontrados.
-  * Qué funcionó bien y qué no.
-  * Lecciones aprendidas hasta ahora.
-* Mantener un tono crítico y constructivo, no sólo descriptivo.
-
-# Checkpoint 1 – Penca Fútbol
 
 ## SCM – Procedimiento de Versionado
 
@@ -259,97 +177,42 @@ La ingeniería reversa, cruzada con los resultados de la encuesta, refuerza tres
 
 ---
 
-## Verificación y Validación
- 
-### Verificación
- 
-La verificación buscó confirmar que los requisitos especificados sean correctos, completos y consistentes entre sí, antes de avanzar al diseño y desarrollo.
- 
-**Revisión de requisitos entre pares**
- 
-Ambos integrantes revisaron de forma independiente la lista de RF y RNF, luego compararon observaciones. Esta técnica permite detectar ambigüedades, solapamientos o requisitos que asumen conocimiento implícito. Como resultado de este proceso se identificaron y corrigieron los siguientes casos:
- 
-- El RNF03 ("No se requiere login") entraba en contradicción con el RF01 ("El sistema debe contar con pantalla de registro y login"). Se resolvió aclarando que el login es necesario para distinguir roles (admin vs. participante), pero debe ser lo más liviano posible en términos de fricción.
-- El RF08 ("no permitir modificar pronóstico una vez comenzado el partido") estaba implícito en la descripción del UC02 pero no figuraba como requisito explícito. Se incorporó formalmente a la tabla de RF.
-**Checklist de trazabilidad RF → Use Case**
- 
-Se construyó una tabla de trazabilidad para verificar que cada requisito funcional tenga al menos un caso de uso que lo cubra:
- 
-| RF | Use Case que lo cubre |
-|---|---|
-| RF01 | UC01 (acceso a la app), UC02 (ingreso de pronóstico) |
-| RF02 | UC01 – Ver Fixture |
-| RF03 | UC02 – Ingresar Pronóstico |
-| RF04 | UC03 – Ver Tabla de Posiciones |
-| RF05 | UC01, UC02 – estado de partido visible en fixture y predicciones |
-| RF06 | UC04 – Registrar Resultado Real |
-| RF07 | UC02 – excepción 1 |
-| RF08 | UC02 – excepción 1 y 2 |
-| RF09 | UC03 – detalle de pronósticos vs. resultado |
-| RF10 | No cubierto por UC actual – pendiente de UC de notificaciones |
-| RF11 | No cubierto por UC actual – pendiente de UC de notificaciones |
- 
-Los RF10 y RF11 quedaron identificados como pendientes de modelar en un caso de uso específico de notificaciones en la siguiente iteración.
- 
----
- 
-### Validación
- 
-La validación buscó confirmar que lo especificado responde a las necesidades reales de los usuarios, no solo a lo que el equipo asumió.
- 
-**Validación con encuesta estructurada**
- 
-Se realizó una encuesta a 4 perfiles de usuarios (detallada en la sección de Técnicas de Elicitación) que permitió validar o cuestionar las hipótesis iniciales del equipo:
- 
-| Hipótesis inicial | Resultado de la validación |
-|---|---|
-| Los usuarios quieren una app con noticias relacionadas con el mundial | **Refutada.** Los 4 perfiles prefirieron algo práctico y funcional. |
-| El ranking es la pantalla más importante | **Confirmada.** Tres de los cuatro perfiles lo mencionaron espontáneamente. |
-| Un login largo y con muchos datos genera fricción y puede hacer que usuarios casuales abandonen | **Confirmada.** Los perfiles menos futboleros (personas 3 y 4) lo señalaron como barrera. |
-| Los usuarios necesitan notificaciones de goles en tiempo real | **Parcialmente refutada.** Solo quieren notificación del resultado final y del cierre de pronósticos. |
-| La separación de roles admin/participante es necesaria | **Confirmada.** El perfil técnico (persona 2) la consideró indispensable; el resto la valoró porque simplifica la vista del participante. |
- 
-**Validación con prototipos (wireframes)**
- 
-Los wireframes fueron presentados informalmente a dos de los cuatro encuestados (personas 1 y 3) para recoger feedback antes de cerrar la especificación. Las observaciones obtenidas fueron:
- 
-- **Persona 1:** Consideró que el botón "Guardar" en cada partido de la pantalla de predicciones es claro y suficiente. Sugirió que el estado "CERRADO" sea visualmente más diferenciado (por ejemplo, con color gris o texto tachado) para que sea inmediato al ojo.
-- **Persona 3:** Preguntó qué pasa si no sabe nada de fútbol y no quiere elegir un marcador. Esto reforzó la decisión de evaluar un mecanismo de autocompletado aleatorio, identificado previamente en el análisis de ScoreCast.
-Ambas observaciones fueron incorporadas como mejoras a contemplar en la siguiente iteración del diseño.
- 
----
-
 ## Especificación de Requerimientos
-
+ 
 ### Requerimientos Funcionales
-
-| ID | Descripción | Prioridad |
+ 
+La priorización sigue el modelo **MoSCoW**: **Must have** (imprescindible para el MVP), **Should have** (importante pero no bloqueante), **Could have** (deseable si hay tiempo), **Won't have** (fuera del alcance de esta iteración).
+ 
+| ID | Descripción | MoSCoW |
 |---|---|---|
-| RF01 | El sistema debe contar con una pantalla de registro y login para identificar a los usuarios y sus roles | Alta |
-| RF02 | El sistema debe mostrar el fixture del campeonato organizado por fases y fechas | Alta |
-| RF03 | El sistema debe permitir ingresar un pronóstico (marcador) para cada partido antes de que comience | Alta |
-| RF04 | El sistema debe calcular los puntos de cada participante según los resultados reales | Alta |
-| RF05 | El sistema debe mostrar una tabla de posiciones con el ranking actualizado | Alta |
-| RF06 | El sistema debe indicar el estado de cada partido: próximo, en curso o finalizado | Media |
-| RF07 | El sistema debe permitir al organizador registrar los resultados reales de los partidos | Alta |
-| RF08 | El sistema no debe permitir modificar un pronóstico una vez que el partido comenzó | Alta |
-| RF09 | El sistema debe mostrar el detalle de los pronósticos de un participante comparados con el resultado real | Media |
-| RF10 | El sistema debe notificar al usuario previo al cierre de pronosticos | Baja |
-| RF11 | El sistema debe notificar los goles realizados al ser actualizados por el admin | Baja |
-
+| RF01 | El sistema debe contar con una pantalla de registro y login para identificar a los usuarios y sus roles | Must |
+| RF02 | El sistema debe mostrar el fixture del campeonato organizado por fases y fechas | Must |
+| RF03 | El sistema debe permitir ingresar un pronóstico (marcador) para cada partido antes de que comience | Must |
+| RF04 | El sistema debe calcular los puntos de cada participante según los resultados reales | Must |
+| RF05 | El sistema debe mostrar una tabla de posiciones con el ranking actualizado | Must |
+| RF06 | El sistema debe indicar el estado de cada partido: próximo, en curso o finalizado | Must |
+| RF07 | El sistema debe permitir al organizador registrar los resultados reales de los partidos | Must |
+| RF08 | El sistema no debe permitir modificar un pronóstico una vez que el partido comenzó | Must |
+| RF09 | El sistema debe mostrar el detalle de los pronósticos de un participante comparados con el resultado real | Should |
+| RF10 | El sistema debe notificar al usuario previo al cierre de pronósticos | Could |
+| RF11 | El sistema debe notificar los goles realizados al ser actualizados por el admin | Could |
+ 
+**Justificación de prioridades:**
+- Los RF01–RF08 son **Must** porque sin ellos la penca no funciona: no hay forma de participar, puntuar ni administrar resultados.
+- RF09 es **Should** porque mejora significativamente la experiencia post-partido pero no bloquea el flujo principal.
+- RF10 y RF11 son **Could** porque agregan valor pero dependen de tecnología adicional (service workers) y la encuesta mostró que las notificaciones no son un requisito de entrada para ningún perfil.
 ### Requerimientos No Funcionales
-
-| ID | Descripción | Categoría |
-|---|---|---|
-| RNF01 | La interfaz debe ser responsiva y funcionar en dispositivos móviles y desktop | Usabilidad |
-| RNF02 | El sistema debe cumplir con el estándar de accesibilidad WCAG 2.1 nivel AA | Accesibilidad |
-| RNF03 | No se requiere login ni contraseña de ningún tipo | Usabilidad |
-| RNF04 | La interfaz debe estar construida con Bootstrap 5 | Tecnología |
-| RNF05 | El código debe pasar el análisis estático de ESLint sin errores | Calidad |
-| RNF06 | El código debe pasar el análisis de la herramienta WAVE - Web Accessibility Evaluation Tool con A como minimo | Calidad |
-
+ 
+| ID | Descripción | Categoría | MoSCoW |
+|---|---|---|---|
+| RNF01 | La interfaz debe ser responsiva y funcionar en dispositivos móviles y desktop | Usabilidad | Must |
+| RNF02 | El sistema debe cumplir con el estándar de accesibilidad WCAG 2.1 nivel AA | Accesibilidad | Must |
+| RNF03 | El registro debe minimizar la fricción al máximo, solicitando solo email y contraseña | Usabilidad | Must |
+| RNF04 | La interfaz debe estar construida con Bootstrap 5 | Tecnología | Must |
+| RNF05 | El código debe pasar el análisis estático de ESLint sin errores | Calidad | Should |
+| RNF06 | El código debe pasar el análisis de WAVE - Web Accessibility Evaluation Tool con nivel A como mínimo | Calidad | Should |
+ 
 ---
-
 ## User Stories
 
 - Como **participante**, quiero ver el fixture del campeonato para saber qué partidos hay y cuándo se juegan.
@@ -357,7 +220,7 @@ Ambas observaciones fueron incorporadas como mejoras a contemplar en la siguient
 - Como **participante**, quiero ver la tabla de posiciones actualizada para saber en qué lugar estoy en la penca.
 - Como **participante**, quiero ver mis pronósticos comparados con los resultados reales para saber dónde gané o perdí puntos.
 - Como **organizador**, quiero registrar el resultado real de un partido para que el sistema actualice los puntajes automáticamente.
-
+- Como **participante con daltonismo**, quiero que la interfaz no dependa únicamente del color para transmitir información para poder distinguir el estado de los partidos y mi posición en el ranking sin cometer errores.
 ---
 
 ## Use Cases
@@ -471,6 +334,135 @@ Ambas observaciones fueron incorporadas como mejoras a contemplar en la siguient
 |---|---|---|
 | 1 | El organizador ingresa un valor no numérico en alguno de los campos de goles | El sistema muestra un mensaje de error y solicita corregir el valor antes de confirmar |
 
++ ### UC 5: Visualizar información sin dependencia de color
++ 
++ | | |
++ |---|---|
++ | **UC05** | **Visualizar información sin dependencia de color** |
++ | **Descripción** | Un participante con daltonismo accede a la aplicación y puede interpretar correctamente el estado de los partidos, su posición en el ranking y el resultado de sus pronósticos sin depender del color como único indicador visual. |
++ | **Actores** | Participante |
++ | **Precondiciones** | Ninguna |
++ | **Postcondiciones** | El participante comprende el estado de cada elemento de la interfaz sin ambigüedad |
++ | **Importancia** | Alta |
++ | **Urgencia** | Inmediatamente |
++ 
++ **Secuencia Normal**
++ 
++ | # | Acción (actor) | Reacción (sistema) |
++ |---|---|---|
++ | 1 | El participante abre la pantalla de predicciones | El sistema muestra el estado de cada partido con una etiqueta de texto ("ABIERTO" / "CERRADO") además de cualquier indicador visual de color |
++ | 2 | El participante consulta la tabla de posiciones | El sistema muestra su posición destacada con un indicador textual ("Tú") además del resaltado visual |
++ | 3 | El participante revisa sus pronósticos comparados con el resultado real | El sistema diferencia aciertos y errores mediante íconos o texto ("✓" / "✗") además del color |
++ 
++ **Excepciones**
++ 
++ | # | Reacción (sistema) |
++ |---|---|
++ | 1 | Si el sistema detecta que un elemento solo comunica su estado mediante color (sin texto ni ícono alternativo), ese elemento no cumple con RNF02 y debe ser corregido antes del release |
+
+---
+
+## MODELO ENTIDAD-RELACION
+
+<img width="745" height="432" alt="FIS MER" src="https://github.com/user-attachments/assets/ff34950d-0532-4227-be53-4a3e94839201" />
+
+
+Diseñamos un Modelo Entidad-Relación (MER) fundamentado en las conclusiones de la fase de investigación. Este modelo nos permitió traducir los requerimientos del proyecto en una primera propuesta arquitectónica, definiendo de manera clara cómo se estructurarán y vincularán los datos clave dentro de la aplicación.
+
+### Restricciones No Estructurales
+
+    - dominio(Partido.Estado) = {´Pendiente´,´En Curso´,´Finalizado´}
+    - dominio(Participante.Rol) = {´Usuario base´,´Administrador´}
+    - En la entidad Partido, el Equipo 1 y el Equipo 2 debe de ser equipos distintos
+    - Los atributos goles 1 y goles 2 del resultado de un partidno no pueden ser negativos
+    - Un participante solo puede pronosticar un partido si su estado es ´Pendiente´
+    - Un participante solo puede crear un tornado y registrar resultado a un partido si su rol es ´Administrador´
+    - La cantidad de partidos en Campeonato debe ser mayor a 0.
+    - La fecha del partido que se registra debe de ser posterior a la fecha del momento en el que se esta registrando el partido.
+
+
+### R.N.
+
+| **Participante ( <u>Correo</u>, Nombre, Rol )** |
+|----------------------|
+| Primary Key (PK): Correo |
+
+| **Campeonato ( <u>Id</u>, Nombre, Cantidad_de_Partidos )** |
+|----------------------|
+| Primary Key (PK): Id |
+
+| **Partido ( <u>Id</u>, equipo_1, equipo_2, fecha, estado, id_Campeonato, Correo, goles1, goles2 )** |
+|----------------------|
+| Primary Key (PK): Id |
+| Foreign Key (FK): Correo -> Participante(Correo) |
+| Foreign Key (FK): id_Campeonato -> Campeonato(Id) |
+
+| **Pronostica ( <u>Correo, Id</u>, goles_1, goles_2, puntos)** |
+|----------------------|
+| Primary Key (PK): Correo, Id |
+| Foreign Key (FK): Correo -> Participante(Correo) |
+| Foreign Key (FK): Id -> Partido(Id) |
+
+---
+
+## Verificación y Validación
+ 
+### Verificación
+ 
+La verificación buscó confirmar que los requisitos especificados sean correctos, completos y consistentes entre sí, antes de avanzar al diseño y desarrollo.
+ 
+**Revisión de requisitos entre pares**
+ 
+Ambos integrantes revisaron de forma independiente la lista de RF y RNF, luego compararon observaciones. Esta técnica permite detectar ambigüedades, solapamientos o requisitos que asumen conocimiento implícito. Como resultado de este proceso se identificaron y corrigieron los siguientes casos:
+ 
+- El RNF03 ("No se requiere login") entraba en contradicción con el RF01 ("El sistema debe contar con pantalla de registro y login"). Se resolvió aclarando que el login es necesario para distinguir roles (admin vs. participante), pero debe ser lo más liviano posible en términos de fricción.
+- El RF08 ("no permitir modificar pronóstico una vez comenzado el partido") estaba implícito en la descripción del UC02 pero no figuraba como requisito explícito. Se incorporó formalmente a la tabla de RF.
+**Checklist de trazabilidad RF → Use Case**
+ 
+Se construyó una tabla de trazabilidad para verificar que cada requisito funcional tenga al menos un caso de uso que lo cubra:
+ 
+| RF | Use Case que lo cubre |
+|---|---|
+| RF01 | UC01 (acceso a la app), UC02 (ingreso de pronóstico) |
+| RF02 | UC01 – Ver Fixture |
+| RF03 | UC02 – Ingresar Pronóstico |
+| RF04 | UC03 – Ver Tabla de Posiciones |
+| RF05 | UC01, UC02 – estado de partido visible en fixture y predicciones |
+| RF06 | UC04 – Registrar Resultado Real |
+| RF07 | UC02 – excepción 1 |
+| RF08 | UC02 – excepción 1 y 2 |
+| RF09 | UC03 – detalle de pronósticos vs. resultado |
+| RF10 | No cubierto por UC actual – pendiente de UC de notificaciones |
+| RF11 | No cubierto por UC actual – pendiente de UC de notificaciones |
+ 
+Los RF10 y RF11 quedaron identificados como pendientes de modelar en un caso de uso específico de notificaciones en la siguiente iteración.
+ 
+---
+ 
+### Validación
+ 
+La validación buscó confirmar que lo especificado responde a las necesidades reales de los usuarios, no solo a lo que el equipo asumió.
+ 
+**Validación con encuesta estructurada**
+ 
+Se realizó una encuesta a 4 perfiles de usuarios (detallada en la sección de Técnicas de Elicitación) que permitió validar o cuestionar las hipótesis iniciales del equipo:
+ 
+| Hipótesis inicial | Resultado de la validación |
+|---|---|
+| Los usuarios quieren una app con noticias relacionadas con el mundial | **Refutada.** Los 4 perfiles prefirieron algo práctico y funcional. |
+| El ranking es la pantalla más importante | **Confirmada.** Tres de los cuatro perfiles lo mencionaron espontáneamente. |
+| Un login largo y con muchos datos genera fricción y puede hacer que usuarios casuales abandonen | **Confirmada.** Los perfiles menos futboleros (personas 3 y 4) lo señalaron como barrera. |
+| Los usuarios necesitan notificaciones de goles en tiempo real | **Parcialmente refutada.** Solo quieren notificación del resultado final y del cierre de pronósticos. |
+| La separación de roles admin/participante es necesaria | **Confirmada.** El perfil técnico (persona 2) la consideró indispensable; el resto la valoró porque simplifica la vista del participante. |
+ 
+**Validación con prototipos (wireframes)**
+ 
+Los wireframes fueron presentados informalmente a dos de los cuatro encuestados (personas 1 y 3) para recoger feedback antes de cerrar la especificación. Las observaciones obtenidas fueron:
+ 
+- **Persona 1:** Consideró que el botón "Guardar" en cada partido de la pantalla de predicciones es claro y suficiente. Sugirió que el estado "CERRADO" sea visualmente más diferenciado (por ejemplo, con color gris o texto tachado) para que sea inmediato al ojo.
+- **Persona 3:** Preguntó qué pasa si no sabe nada de fútbol y no quiere elegir un marcador. Esto reforzó la decisión de evaluar un mecanismo de autocompletado aleatorio, identificado previamente en el análisis de ScoreCast.
+Ambas observaciones fueron incorporadas como mejoras a contemplar en la siguiente iteración del diseño.
+ 
 ---
 
 ## Descripción del Trabajo Individual
@@ -548,7 +540,7 @@ Finalmente, la redacción académica resultó más demandante de lo esperado. Tr
 
 ---
 
-## Wireframes
+## Wireframes (BONUS)
 
 * Pantalla de Inicio:
     
@@ -602,43 +594,3 @@ Finalmente, la redacción académica resultó más demandante de lo esperado. Tr
 
     - **Sin feed social ni noticias:** Los 4 perfiles eligieron la opción práctica y funcional sobre una experiencia tipo red social. Esta preferencia valida la arquitectura minimalista de los wireframes: tres tabs (Predicciones, Posiciones, Admin) y nada más. La ausencia de sección de noticias, comentarios o feed no es una omisión, sino una decisión fundamentada en los datos recogidos durante la investigación.
     
-## MODELO ENTIDAD-RELACION
-
-<img width="745" height="432" alt="FIS MER" src="https://github.com/user-attachments/assets/ff34950d-0532-4227-be53-4a3e94839201" />
-
-
-Diseñamos un Modelo Entidad-Relación (MER) fundamentado en las conclusiones de la fase de investigación. Este modelo nos permitió traducir los requerimientos del proyecto en una primera propuesta arquitectónica, definiendo de manera clara cómo se estructurarán y vincularán los datos clave dentro de la aplicación.
-
-### Restricciones No Estructurales
-
-    - dominio(Partido.Estado) = {´Pendiente´,´En Curso´,´Finalizado´}
-    - dominio(Participante.Rol) = {´Usuario base´,´Administrador´}
-    - En la entidad Partido, el Equipo 1 y el Equipo 2 debe de ser equipos distintos
-    - Los atributos goles 1 y goles 2 del resultado de un partidno no pueden ser negativos
-    - Un participante solo puede pronosticar un partido si su estado es ´Pendiente´
-    - Un participante solo puede crear un tornado y registrar resultado a un partido si su rol es ´Administrador´
-    - La cantidad de partidos en Campeonato debe ser mayor a 0.
-    - La fecha del partido que se registra debe de ser posterior a la fecha del momento en el que se esta registrando el partido.
-
-
-### R.N.
-
-| **Participante ( <u>Correo</u>, Nombre, Rol )** |
-|----------------------|
-| Primary Key (PK): Correo |
-
-| **Campeonato ( <u>Id</u>, Nombre, Cantidad_de_Partidos )** |
-|----------------------|
-| Primary Key (PK): Id |
-
-| **Partido ( <u>Id</u>, equipo_1, equipo_2, fecha, estado, id_Campeonato, Correo, goles1, goles2 )** |
-|----------------------|
-| Primary Key (PK): Id |
-| Foreign Key (FK): Correo -> Participante(Correo) |
-| Foreign Key (FK): id_Campeonato -> Campeonato(Id) |
-
-| **Pronostica ( <u>Correo, Id</u>, goles_1, goles_2, puntos)** |
-|----------------------|
-| Primary Key (PK): Correo, Id |
-| Foreign Key (FK): Correo -> Participante(Correo) |
-| Foreign Key (FK): Id -> Partido(Id) |
