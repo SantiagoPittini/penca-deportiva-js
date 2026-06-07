@@ -1,6 +1,8 @@
 class Partido{
-    constructor( equipo1, equipo2, golesEquipo1=0, golesEquipo2=0 ){
+    constructor( equipo1, equipo2, fecha, id, golesEquipo1=0, golesEquipo2=0 ){
         this.equipo1 = equipo1;
+        this.fecha = fecha;
+        this.id = id;
         this.equipo2 = equipo2;
         this.golesEquipo1 = golesEquipo1;
         this.golesEquipo2 = golesEquipo2;
