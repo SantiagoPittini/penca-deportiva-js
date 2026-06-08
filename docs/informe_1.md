@@ -34,7 +34,20 @@ Ejemplos:
 - `feat: agregar vista de fixture por fase`
 - `fix: corregir cálculo de puntos por resultado exacto`
 - `docs: actualizar especificación de requerimientos`
+### Comandos Git utilizados y justificación
+ 
+| Comando | Uso en el proyecto | Justificación |
+|---|---|---|
+| `git clone` | Clonar el repositorio al comenzar | Cada integrante partió de la misma base remota garantizando sincronía desde el inicio |
+| `git checkout -b feature/<nombre>` | Crear rama de feature desde `dev` | Aísla el desarrollo de cada funcionalidad sin afectar la rama de integración |
+| `git add -p` | Staging selectivo de cambios | Permite hacer commits por partes y significativos en lugar de commitear todo junto |
+| `git commit -m "<tipo>: <desc>"` | Registro de cambios con Conventional Commits | Historial que permite entender la evolución del proyecto |
+| `git push origin feature/<nombre>` | Publicar rama en GitHub | Habilita la apertura del Pull Request para revisión del otro integrante |
+| `git pull origin dev` | Actualizar rama local con cambios integrados | Mantiene las feature branches sincronizadas y reduce conflictos al hacer el merge final |
+| `git tag v---` | Etiquetar versiones del proyecto | Permite identificar el estado del código en cada checkpoint sin depender de los mensajes de commit |
 
+### Evidencia de la estructura
+>[Imagenes](https://github.com/IngSoft-FIS-2026-1/proyecton4a-pittini-mechoso/issues/2)
 ---
 
 ## Identificación de Interesados
@@ -365,7 +378,7 @@ La priorización sigue el modelo **MoSCoW**: **Must have** (imprescindible para 
 ## MODELO ENTIDAD-RELACION
 
 <img width="745" height="432" alt="FIS MER" src="https://github.com/user-attachments/assets/ff34950d-0532-4227-be53-4a3e94839201" />
-
+> [Link](https://github.com/IngSoft-FIS-2026-1/proyecton4a-pittini-mechoso/issues/3)
 
 Diseñamos un Modelo Entidad-Relación (MER) fundamentado en las conclusiones de la fase de investigación. Este modelo nos permitió traducir los requerimientos del proyecto en una primera propuesta arquitectónica, definiendo de manera clara cómo se estructurarán y vincularán los datos clave dentro de la aplicación.
 
@@ -594,3 +607,4 @@ Finalmente, la redacción académica resultó más demandante de lo esperado. Tr
 
     - **Sin feed social ni noticias:** Los 4 perfiles eligieron la opción práctica y funcional sobre una experiencia tipo red social. Esta preferencia valida la arquitectura minimalista de los wireframes: tres tabs (Predicciones, Posiciones, Admin) y nada más. La ausencia de sección de noticias, comentarios o feed no es una omisión, sino una decisión fundamentada en los datos recogidos durante la investigación.
     
+> [Imagenes Wireframes bonus](https://github.com/IngSoft-FIS-2026-1/proyecton4a-pittini-mechoso/issues/4)
