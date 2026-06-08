@@ -14,8 +14,8 @@ class PronosticoList {
     }
     
     buscarPorUsuario(usuario){
-        return this.pronosticos.filter(p=> {
-            return p.usuario?.id === usuario?.id;
+        return this.pronosticos.filter(pronostico=> {
+            return pronostico.usuario?.id === usuario?.id;
         })
     }
 }

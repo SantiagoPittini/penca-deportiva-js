@@ -1,6 +1,6 @@
 export class Country {
   #nombre;
-  #capital;
+  #capital;           
 
   constructor(aNombre) {
     this.#nombre = aNombre;

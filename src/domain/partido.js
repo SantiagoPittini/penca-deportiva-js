@@ -8,6 +8,20 @@ class Partido{
         this.golesEquipo2 = golesEquipo2;
         this.estado = "Próximo"
     }
+    obtenerDifereniaGoles(){
+        if(this.estado != "Finalizado"){
+            throw new Error("El partido no ha finalizado");
+        }
+        else{
+            let diferencia = this.golesEquipo1 - this.golesEquipo2 
+            if(diferencia >= 0){
+                return diferencia;
+            }
+            else{
+                return diferencia * -1;
+            }
+        }
+    }
     registrarResultado(goles1, goles2){
         if(goles1 < 0 || goles2 < 0){
             throw new Error("Los goles no pueden ser negativos"); 
