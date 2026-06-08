@@ -7,7 +7,7 @@ export class CountryList {
 
   add(country) {
     let countryInList = this.#countries.some(
-      (m) => m.getNombre() == country.getNombre(),
+      (m) => m.getNombre() === country.getNombre(),
     );
     if (!countryInList && country.isValid()) {
       this.#countries.push(country);

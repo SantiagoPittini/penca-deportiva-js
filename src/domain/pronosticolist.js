@@ -18,4 +18,8 @@ class PronosticoList {
             return pronostico.usuario?.id === usuario?.id;
         })
     }
+
+    buscarPorPartido(partido){
+        return this.pronosticos.filter(pronostico => pronostico.partido === partido );
+    }
 }

@@ -16,4 +16,7 @@ class reglalist {
         return this.reglas.find(regla => regla.id === idRegla);
     }
 
+    buscarReglasAplica(partido){
+        return this.reglas.filter(regla=> regla.aplica(partido))
+    }
 }

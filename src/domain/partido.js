@@ -1,5 +1,5 @@
 class Partido{
-    constructor( equipo1, equipo2, fecha, id, golesEquipo1=0, golesEquipo2=0 ){
+    constructor( equipo1, equipo2, fecha, id, golesEquipo1=0, golesEquipo2=0, pronosticos = [] ){
         this.equipo1 = equipo1;
         this.fecha = fecha;
         this.id = id;
@@ -14,12 +14,7 @@ class Partido{
         }
         else{
             let diferencia = this.golesEquipo1 - this.golesEquipo2 
-            if(diferencia >= 0){
-                return diferencia;
-            }
-            else{
-                return diferencia * -1;
-            }
+            return  Math.abs(diferencia);
         }
     }
     registrarResultado(goles1, goles2){
@@ -31,6 +26,7 @@ class Partido{
             this.golesEquipo2 = goles2;
             this.estado = "Finalizado"
         }
+        
     }
     obtenerGanador(){
         if(this.estado != "Finalizado"){

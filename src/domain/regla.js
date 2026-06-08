@@ -1,6 +1,6 @@
 class Regla {
     
-    constructor(multiplicador, tipo, id, diferencia = null, equipo = null, puntos){
+    constructor(multiplicador, tipo, id, diferencia = null, equipo = null){
         if (tipo !== 'diferencia_goles' && tipo !== 'equipo_especial'){
             throw new Error("Tipo de regla no válido. Debe de ser 'diferencia_goles' o 'equipo_especial'");
         }
@@ -14,8 +14,24 @@ class Regla {
         this.multiplicador = multiplicador;
         this.diferencia = diferencia;
         this.equipo = equipo;
-        this.puntos = puntos;
     }
 
-    
+    aplica(partido){
+        if( this.tipo == "diferencia_goles"){
+            if(obtenerDiferenciaGoles(partido) >= this.diferencia ){
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+        if(this.tipo == "equipo_especial"){
+            if( partido.equipo1 == this.equipo ){
+                return true;
+            }
+            else{
+                return partido.equipo2 == this.equipo;
+            }
+        }
+    }
 }
