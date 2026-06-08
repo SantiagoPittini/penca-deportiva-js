@@ -1,0 +1,21 @@
+import Pronostico from './pronostico.js';
+
+class PronosticoList {
+    constructor(){
+        this.pronosticos = [];
+    }
+
+    agregarPronostico(pronostico){
+        if(!(pronostico instanceof Pronostico)){
+            throw new Error("El objeto a agregar debe de ser una instancia de la clase Pronostico");
+        }
+        this.pronosticos.push(pronostico);
+        
+    }
+    
+    buscarPorUsuario(usuario){
+        return this.pronosticos.filter(p=> {
+            return p.usuario?.id === usuario?.id;
+        })
+    }
+}
