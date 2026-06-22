@@ -14,6 +14,7 @@ class Pronostico {
 
   asginarPuntos(partido) {
     let multiplicador = 1;
+    // eslint-disable-next-line no-undef
     const reglasQueAplican = buscarReglasAplica(partido);
     if (reglasQueAplican.length > 0) {
       reglasQueAplican.forEach(

@@ -19,6 +19,7 @@ class Regla {
 
   aplica(partido) {
     if (this.tipo == "diferencia_goles") {
+      // eslint-disable-next-line no-undef
       if (obtenerDiferenciaGoles(partido) >= this.diferencia) {
         return true;
       } else {

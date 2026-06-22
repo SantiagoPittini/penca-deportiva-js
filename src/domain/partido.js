@@ -6,6 +6,7 @@ class Partido {
     id,
     golesEquipo1 = 0,
     golesEquipo2 = 0,
+    // eslint-disable-next-line no-unused-vars
     pronosticos = [],
   ) {
     this.equipo1 = equipo1;
