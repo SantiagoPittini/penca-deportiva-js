@@ -11,7 +11,15 @@ html {
 
 body.penca-app {
   margin: 0;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
   font-size: 1rem;
   line-height: 1.5;
   color: #000000;
@@ -107,7 +115,8 @@ body.penca-app {
   color: #6c757d;
   opacity: 1;
 }
-.form-control-penca:disabled, .form-control-penca[readonly] {
+.form-control-penca:disabled,
+.form-control-penca[readonly] {
   background-color: #e9ecef;
   cursor: not-allowed;
 }
@@ -120,14 +129,17 @@ body.penca-app {
   border-radius: 0;
   padding: 0.75rem 1.25rem;
   min-height: 44px;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 .btn-penca-dark {
   background-color: #000000;
   border: 2px solid #000000;
   color: #ffffff;
 }
-.btn-penca-dark:hover, .btn-penca-dark:focus-visible {
+.btn-penca-dark:hover,
+.btn-penca-dark:focus-visible {
   background-color: #495057;
   border-color: #495057;
   color: #ffffff;
@@ -137,7 +149,8 @@ body.penca-app {
   border: 2px solid #000000;
   color: #000000;
 }
-.btn-penca-outline:hover, .btn-penca-outline:focus-visible {
+.btn-penca-outline:hover,
+.btn-penca-outline:focus-visible {
   background-color: #f8f9fa;
   color: #000000;
 }
@@ -391,7 +404,8 @@ body.penca-app {
   border-radius: 0;
   -moz-appearance: textfield;
 }
-.marcador-input::-webkit-outer-spin-button, .marcador-input::-webkit-inner-spin-button {
+.marcador-input::-webkit-outer-spin-button,
+.marcador-input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
@@ -580,7 +594,8 @@ body.penca-app {
 .btn-logout .bi {
   font-size: 1.25rem;
 }
-.btn-logout:hover, .btn-logout:focus-visible {
+.btn-logout:hover,
+.btn-logout:focus-visible {
   color: #495057;
 }
 
@@ -620,7 +635,9 @@ body.penca-app {
   font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 .bottom-nav-item .bi {
   font-size: 1.25rem;
@@ -629,7 +646,8 @@ body.penca-app {
   background-color: #000000;
   color: #ffffff;
 }
-.bottom-nav-item:hover:not(.bottom-nav-item--active), .bottom-nav-item:focus-visible:not(.bottom-nav-item--active) {
+.bottom-nav-item:hover:not(.bottom-nav-item--active),
+.bottom-nav-item:focus-visible:not(.bottom-nav-item--active) {
   color: #000000;
   background-color: #e9ecef;
 }
@@ -714,14 +732,16 @@ body.penca-app {
   align-items: center;
   cursor: pointer;
 }
-.dropdown-menu-brutalist .dropdown-item:hover, .dropdown-menu-brutalist .dropdown-item:focus {
+.dropdown-menu-brutalist .dropdown-item:hover,
+.dropdown-menu-brutalist .dropdown-item:focus {
   background-color: #e9ecef;
   color: #000000;
 }
 .dropdown-menu-brutalist .dropdown-item.text-danger {
   color: #dc3545 !important;
 }
-.dropdown-menu-brutalist .dropdown-item.text-danger:hover, .dropdown-menu-brutalist .dropdown-item.text-danger:focus {
+.dropdown-menu-brutalist .dropdown-item.text-danger:hover,
+.dropdown-menu-brutalist .dropdown-item.text-danger:focus {
   background-color: #fde8e8;
 }
 
