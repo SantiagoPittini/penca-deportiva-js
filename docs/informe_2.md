@@ -37,9 +37,7 @@ Para cumplir con los estándares de accesibilidad (RNF02), implementamos lo sigu
 - **Independencia del color:** Los estados de los partidos (abierto/cerrado) y los aciertos en los pronósticos se comunican tanto con colores (verde/rojo) como con texto explícito ("ABIERTO", "CERRADO") para no excluir a personas con daltonismo.
 - **Etiquetas y estructura semántica:** Se utilizaron etiquetas HTML semánticas (`<header>`, `<main>`, `<section>`) y atributos `aria-label` en botones y controles para facilitar la navegación con lectores de pantalla.
 
-<img width="2874" height="1608" alt="image" src="https://github.com/user-attachments/assets/0cfe3850-7286-4fcd-a177-86b81fd41453" />
-<img width="744" height="578" alt="Screenshot 2026-06-29 at 18 40 26" src="https://github.com/user-attachments/assets/44c50146-5214-4694-bd61-4c4df062d10b" />
-<img width="439" height="208" alt="Screenshot 2026-06-29 at 18 41 04" src="https://github.com/user-attachments/assets/458079f0-2e35-4109-a647-d993f77fed7d" />
+[imagenes relevantes](https://github.com/IngSoft-FIS-2026-1/proyecton4a-pittini-mechoso/issues/12)
 
 ---
 
@@ -66,7 +64,7 @@ El testing unitario fue un pilar fundamental para garantizar la fiabilidad del m
   - **General:** El proyecto global alcanzó un **92.41% en Statements** y **92.61% en Lines**, con más de 90 tests ejecutados.
 - **Casos contemplados:** Se testearon tanto los caminos felices (ej. cálculo correcto de un acierto exacto) como casos de borde (ej. intentos de modificar partidos ya finalizados, puntajes negativos inexistentes, etc.).
 
-<img width="917" height="698" alt="Screenshot 2026-06-29 at 18 42 05" src="https://github.com/user-attachments/assets/848edb76-b658-408d-8dca-d76b7b525bc9" />
+[Imagenes relevantes](https://github.com/IngSoft-FIS-2026-1/proyecton4a-pittini-mechoso/issues/12)
 
 ---
 
