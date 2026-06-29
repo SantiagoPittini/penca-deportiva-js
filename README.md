@@ -19,4 +19,4 @@ El primer informe (`informe_1`) para la primer entrega, y el segundo informe (`i
 
 La letra del proyecto, el enunciado problema y la rúbrica (criterios de evaluación del proyecto) se encuentra en el sitio de Aulas.
 
-
+Vínculo al video demo: https://drive.google.com/file/d/1VVrfzIfgfXE5Ie41dlaeCykUE2fMHMDA/view?usp=sharing
