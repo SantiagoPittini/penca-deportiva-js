@@ -148,7 +148,8 @@ function handleConfirmarResultado(partidoId) {
   }
 }
 
-function handleAgregarPartido() {
+function handleAgregarPartido(e) {
+  e.preventDefault();
   const equipoLocal = document.getElementById("inp-equipo-local").value;
   const equipoVisitante = document.getElementById("inp-equipo-visitante").value;
   const fechaHora = document.getElementById("inp-fecha-hora").value;
@@ -207,8 +208,8 @@ function bindEvents() {
     });
 
   document
-    .getElementById("btn-modal-agregar")
-    .addEventListener("click", handleAgregarPartido);
+    .getElementById("form-nuevo-partido")
+    .addEventListener("submit", handleAgregarPartido);
 
   const handleLogout = () => {
     auth.logout();
