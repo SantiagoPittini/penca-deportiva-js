@@ -72,7 +72,7 @@ Asegúrate de tener [Node.js](https://nodejs.org/) instalado (se recomienda v18+
 1. Clona el repositorio:
    ```bash
    git clone <url-del-repositorio>
-   cd proyecton4a-pittini-mechoso
+   cd penca-deportiva-js
    ```
 2. Instala las dependencias:
    ```bash
