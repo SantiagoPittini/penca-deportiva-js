@@ -1,6 +1,6 @@
 import Regla from "./regla.js";
 
-class reglalist {
+class ReglaList {
   constructor() {
     this.reglas = [];
   }
@@ -14,7 +14,7 @@ class reglalist {
     this.reglas.push(regla);
   }
 
-  buscarUsuarioId(idRegla) {
+  buscarReglaId(idRegla) {
     return this.reglas.find((regla) => regla.id === idRegla);
   }
 
@@ -23,4 +23,4 @@ class reglalist {
   }
 }
 
-export default reglalist;
+export default ReglaList;

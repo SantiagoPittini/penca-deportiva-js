@@ -10,7 +10,12 @@ export function loadRawData() {
 }
 
 export function saveRawData(data) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function clearRawData() {

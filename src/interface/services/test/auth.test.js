@@ -120,4 +120,19 @@ describe("AuthService tests", () => {
     let usuario = { esAdmin: () => false, id: "user@test.com" };
     expect(auth.esAdmin(usuario)).toBe(false);
   });
+
+  test("register without name defaults name from email", () => {
+    let mockUser = { id: "new@test.com", nombre: "New" };
+    let mockApp = {
+      usuarioList: { buscarUsuarioId: jest.fn(() => null) },
+      crearUsuario: jest.fn(() => mockUser),
+      setSession: jest.fn(),
+      save: jest.fn(),
+    };
+    let auth = new AuthService(mockApp);
+
+    let res = auth.register("new@test.com");
+    expect(res).toBe(mockUser);
+    expect(mockApp.crearUsuario).toHaveBeenCalledWith("new@test.com", "New");
+  });
 });

@@ -8,9 +8,10 @@ class Regla {
       throw new Error(
         "Debes ingresar la diferencia de goles para la regla especial",
       );
-    } else if (tipo == "equipo_especial" && diferencia == null) {
+    } else if (tipo == "equipo_especial" && equipo == null) {
       throw new Error("Debes ingresar el equipo para la regla especial");
     }
+    this.id = id;
     this.tipo = tipo;
     this.multiplicador = multiplicador;
     this.diferencia = diferencia;
@@ -19,8 +20,7 @@ class Regla {
 
   aplica(partido) {
     if (this.tipo == "diferencia_goles") {
-      // eslint-disable-next-line no-undef
-      if (obtenerDiferenciaGoles(partido) >= this.diferencia) {
+      if (partido.obtenerDifereniaGoles() >= this.diferencia) {
         return true;
       } else {
         return false;

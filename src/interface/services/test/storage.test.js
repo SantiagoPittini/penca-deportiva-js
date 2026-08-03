@@ -60,4 +60,13 @@ describe("Storage functions tests", () => {
     );
     expect(loadRawData()).toBeNull();
   });
+
+  test("saveRawData returns false when localStorage throws an error", () => {
+    global.localStorage.setItem = jest.fn(() => {
+      throw new Error("Quota exceeded");
+    });
+    let data = { key: "value" };
+    let result = saveRawData(data);
+    expect(result).toBe(false);
+  });
 });

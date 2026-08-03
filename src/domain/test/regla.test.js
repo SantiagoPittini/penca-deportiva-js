@@ -1,23 +1,7 @@
-import {
-  expect,
-  test,
-  describe,
-  beforeEach,
-  afterEach,
-  jest,
-} from "@jest/globals";
+import { expect, test, describe } from "@jest/globals";
 import Regla from "../regla.js";
 
 describe("Regla class tests", () => {
-  beforeEach(() => {
-    // Mock the global function 'obtenerDiferenciaGoles' which is undefined in the code
-    global.obtenerDiferenciaGoles = jest.fn();
-  });
-
-  afterEach(() => {
-    delete global.obtenerDiferenciaGoles;
-  });
-
   test("Create a valid diferencia_goles regla", () => {
     let regla = new Regla(2, "diferencia_goles", 1, 3);
     expect(regla.tipo).toBe("diferencia_goles");
@@ -26,9 +10,7 @@ describe("Regla class tests", () => {
   });
 
   test("Create a valid equipo_especial regla", () => {
-    // Note: The original code has a bug where it checks if diferencia == null instead of equipo == null.
-    // We pass 0 for diferencia to bypass it.
-    let regla = new Regla(3, "equipo_especial", 2, 0, "Uruguay");
+    let regla = new Regla(3, "equipo_especial", 2, null, "Uruguay");
     expect(regla.tipo).toBe("equipo_especial");
     expect(regla.multiplicador).toBe(3);
     expect(regla.equipo).toBe("Uruguay");
@@ -54,35 +36,44 @@ describe("Regla class tests", () => {
 
   test("aplica returns true when diferencia_goles matches", () => {
     let regla = new Regla(2, "diferencia_goles", 1, 3);
-    let partido = { golesEquipo1: 4, golesEquipo2: 0 };
-    global.obtenerDiferenciaGoles.mockReturnValue(4);
+    let partido = {
+      obtenerDifereniaGoles: () => 4,
+    };
 
     expect(regla.aplica(partido)).toBe(true);
   });
 
   test("aplica returns false when diferencia_goles does not match", () => {
     let regla = new Regla(2, "diferencia_goles", 1, 3);
-    let partido = { golesEquipo1: 2, golesEquipo2: 0 };
-    global.obtenerDiferenciaGoles.mockReturnValue(2);
+    let partido = {
+      obtenerDifereniaGoles: () => 2,
+    };
 
     expect(regla.aplica(partido)).toBe(false);
   });
 
   test("aplica returns true when equipo_especial matches equipo1", () => {
-    let regla = new Regla(3, "equipo_especial", 2, 0, "Uruguay");
+    let regla = new Regla(3, "equipo_especial", 2, null, "Uruguay");
     let partido = { equipo1: "Uruguay", equipo2: "Brasil" };
     expect(regla.aplica(partido)).toBe(true);
   });
 
   test("aplica returns true when equipo_especial matches equipo2", () => {
-    let regla = new Regla(3, "equipo_especial", 2, 0, "Uruguay");
+    let regla = new Regla(3, "equipo_especial", 2, null, "Uruguay");
     let partido = { equipo1: "Brasil", equipo2: "Uruguay" };
     expect(regla.aplica(partido)).toBe(true);
   });
 
   test("aplica returns false when equipo_especial does not match", () => {
-    let regla = new Regla(3, "equipo_especial", 2, 0, "Uruguay");
+    let regla = new Regla(3, "equipo_especial", 2, null, "Uruguay");
     let partido = { equipo1: "Argentina", equipo2: "Brasil" };
     expect(regla.aplica(partido)).toBe(false);
+  });
+
+  test("aplica returns undefined for rule with dynamic invalid type", () => {
+    let regla = new Regla(3, "equipo_especial", 2, null, "Uruguay");
+    regla.tipo = "invalido_dinamico";
+    let partido = { equipo1: "Argentina", equipo2: "Brasil" };
+    expect(regla.aplica(partido)).toBeUndefined();
   });
 });

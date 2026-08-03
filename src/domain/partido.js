@@ -1,14 +1,5 @@
 class Partido {
-  constructor(
-    equipo1,
-    equipo2,
-    fecha,
-    id,
-    golesEquipo1 = 0,
-    golesEquipo2 = 0,
-    // eslint-disable-next-line no-unused-vars
-    pronosticos = [],
-  ) {
+  constructor(equipo1, equipo2, fecha, id, golesEquipo1 = 0, golesEquipo2 = 0) {
     this.equipo1 = equipo1;
     this.fecha = fecha;
     this.id = id;

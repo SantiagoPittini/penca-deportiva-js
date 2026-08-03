@@ -23,27 +23,23 @@ describe("ReglaList class tests", () => {
     );
   });
 
-  test("buscarUsuarioId returns the correct regla by id", () => {
+  test("buscarReglaId returns the correct regla by id", () => {
     let list = new ReglaList();
     let r1 = new Regla(2, "diferencia_goles", 1, 3);
-    let r2 = new Regla(3, "equipo_especial", 2, 0, "Uruguay");
-
-    // Regla constructor has a bug and doesn't save the id. Assigning manually.
-    r1.id = 1;
-    r2.id = 2;
+    let r2 = new Regla(3, "equipo_especial", 2, null, "Uruguay");
 
     list.agregarRegla(r1);
     list.agregarRegla(r2);
 
-    expect(list.buscarUsuarioId(1)).toBe(r1);
-    expect(list.buscarUsuarioId(2)).toBe(r2);
-    expect(list.buscarUsuarioId(3)).toBeUndefined();
+    expect(list.buscarReglaId(1)).toBe(r1);
+    expect(list.buscarReglaId(2)).toBe(r2);
+    expect(list.buscarReglaId(3)).toBeUndefined();
   });
 
   test("buscarReglasAplica returns matching rules", () => {
     let list = new ReglaList();
     let r1 = new Regla(2, "diferencia_goles", 1, 3);
-    let r2 = new Regla(3, "equipo_especial", 2, 0, "Uruguay");
+    let r2 = new Regla(3, "equipo_especial", 2, null, "Uruguay");
 
     // Mock the aplica method for each rule
     r1.aplica = jest.fn(() => true);

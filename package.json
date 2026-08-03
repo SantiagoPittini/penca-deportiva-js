@@ -1,7 +1,7 @@
 {
-  "name": "proyecto",
+  "name": "penca-app",
   "version": "1.0.0",
-  "description": "Proyecto FIS",
+  "description": "A modular client-side Football Predictions Application built in Vanilla JavaScript, Sass, and Bootstrap.",
   "main": "country.js",
   "type": "module",
   "scripts": {
@@ -19,6 +19,7 @@
     "eslint-plugin-prettier": "^5.2.5",
     "globals": "^16.0.0",
     "jest": "^29.7.0",
+    "jest-environment-jsdom": "^30.4.1",
     "prettier": "^3.5.3",
     "sass": "^1.77.0"
   }

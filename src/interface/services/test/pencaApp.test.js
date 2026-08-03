@@ -12,6 +12,8 @@ import {
   esAdminEmail,
   ADMIN_EMAIL,
 } from "../pencaApp.js";
+import Regla from "../../../domain/regla.js";
+import Partido from "../../../domain/partido.js";
 
 describe("PencaApp Helper Functions", () => {
   test("nombreDesdeEmail formats name correctly", () => {
@@ -92,6 +94,10 @@ describe("PencaApp core logic", () => {
     expect(usuario.nombre).toBe("Test Name");
     expect(app.usuarioList.usuarios).toContain(usuario);
     expect(global.localStorage.setItem).toHaveBeenCalled();
+
+    // Trigger nombreDesdeEmail fallback branch
+    let usuario2 = app.crearUsuario("no_name@test.com");
+    expect(usuario2.nombre).toBe("No name");
   });
 
   test("setSession and clearSession update state and save", () => {
@@ -221,5 +227,188 @@ describe("PencaApp core logic", () => {
     let ranking = app.obtenerRanking();
     expect(ranking[0]).toBe(u2);
     expect(ranking[1]).toBe(u1);
+  });
+
+  test("confirmarResultado applies rules multiplier", () => {
+    let app = new PencaApp();
+    let usuario = app.crearUsuario("test@test.com", "Test");
+    let futureDate = new Date(Date.now() + 100000).toISOString();
+    let p = app.agregarPartido("Uruguay", "Argentina", futureDate);
+
+    let regla = new Regla(3, "equipo_especial", 1, null, "Uruguay");
+    app.reglaList.agregarRegla(regla);
+
+    app.guardarPronostico(usuario, p.id, 2, 1);
+    app.confirmarResultado(p.id, 2, 1);
+
+    expect(usuario.puntos).toBe(18);
+  });
+
+  test("calcularPuntos covers simulated empate outcome branch", () => {
+    let app = new PencaApp();
+    let usuario = app.crearUsuario("test@test.com", "Test");
+    let futureDate = new Date(Date.now() + 100000).toISOString();
+    let p = app.agregarPartido("A", "B", futureDate);
+
+    app.guardarPronostico(usuario, p.id, 1, 1);
+
+    p.golesEquipo1 = 2;
+    p.golesEquipo2 = 1;
+    p.obtenerGanador = () => "Empate";
+    p.estado = "Próximo";
+
+    app.confirmarResultado(p.id, 2, 1);
+    expect(usuario.puntos).toBe(1);
+  });
+
+  test("confirmarResultado assigns visitor winner points (1 pt)", () => {
+    let app = new PencaApp();
+    let usuario = app.crearUsuario("test@test.com", "Test");
+    let futureDate = new Date(Date.now() + 100000).toISOString();
+    let p = app.agregarPartido("A", "B", futureDate);
+
+    app.guardarPronostico(usuario, p.id, 0, 4);
+    app.confirmarResultado(p.id, 0, 1);
+    expect(usuario.puntos).toBe(1);
+  });
+
+  test("confirmarResultado returns 0 points when prediction is wrong", () => {
+    let app = new PencaApp();
+    let usuario = app.crearUsuario("test@test.com", "Test");
+    let futureDate = new Date(Date.now() + 100000).toISOString();
+    let p = app.agregarPartido("A", "B", futureDate);
+
+    app.guardarPronostico(usuario, p.id, 2, 0); // Local win, diff 2
+    app.confirmarResultado(p.id, 0, 3); // Visitor win, diff 3
+    expect(usuario.puntos).toBe(0);
+  });
+
+  test("load with raw predictions", () => {
+    let raw = {
+      usuarios: [
+        { nombre: "Test", id: "test@test.com", puntos: 0, permisos: false },
+      ],
+      partidos: [
+        {
+          id: 1,
+          equipo1: "E1",
+          equipo2: "E2",
+          fecha: new Date().toISOString(),
+          golesEquipo1: 0,
+          golesEquipo2: 0,
+          estado: "Próximo",
+          grupo: "A",
+        },
+        {
+          id: 2,
+          equipo1: "E3",
+          equipo2: "E4",
+          fecha: new Date().toISOString(),
+          golesEquipo1: 0,
+          golesEquipo2: 0,
+          estado: "Próximo", // no group -> falls back to "General"
+        },
+      ],
+      pronosticos: [
+        {
+          id: 1,
+          usuarioId: "test@test.com",
+          partidoId: 1,
+          goles1: 2,
+          goles2: 1,
+          puntosAsignados: true,
+        },
+        {
+          id: 2,
+          usuarioId: "test@test.com",
+          partidoId: 2,
+          goles1: 1,
+          goles2: 1,
+        }, // no puntosAsignados -> false
+        {
+          id: 3,
+          usuarioId: "nonexistent@test.com",
+          partidoId: 1,
+          goles1: 1,
+          goles2: 1,
+        },
+      ],
+      reglas: [],
+      session: null,
+      nextPronosticoId: 4,
+      nextPartidoId: 3,
+    };
+    store["penca_app_data"] = JSON.stringify(raw);
+    let app = PencaApp.load();
+    expect(app.pronosticoList.pronosticos.length).toBe(2);
+
+    // Trigger save to test grupo "General" fallback branch during serialization
+    app.save();
+  });
+
+  test("actualizarEstadosPartidos handles finished and future matches", () => {
+    let app = new PencaApp();
+    let p1 = app.agregarPartido(
+      "A",
+      "B",
+      new Date(Date.now() + 100000).toISOString(),
+    );
+    let p2 = app.agregarPartido(
+      "C",
+      "D",
+      new Date(Date.now() + 200000).toISOString(),
+    );
+    p2.estado = "Finalizado";
+
+    app.actualizarEstadosPartidos();
+    expect(p1.estado).toBe("Próximo");
+    expect(p2.estado).toBe("Finalizado");
+
+    p1.fecha = new Date(Date.now() - 100000);
+    app.actualizarEstadosPartidos();
+    expect(p1.estado).toBe("En Curso");
+  });
+
+  test("confirmarResultado error cases", () => {
+    let app = new PencaApp();
+    expect(() => app.confirmarResultado(999, 1, 1)).toThrow(
+      "Partido no encontrado.",
+    );
+
+    let futureDate = new Date(Date.now() + 100000).toISOString();
+    let p = app.agregarPartido("A", "B", futureDate);
+    p.estado = "Finalizado";
+    expect(() => app.confirmarResultado(p.id, 1, 1)).toThrow(
+      "Este partido ya tiene resultado confirmado.",
+    );
+
+    p.estado = "Próximo";
+    expect(() => app.confirmarResultado(p.id, -1, 1)).toThrow(
+      "Ingresá goles válidos antes de confirmar.",
+    );
+  });
+
+  test("obtenerPartidosFinalizados and hayPartidosFinalizados", () => {
+    let app = new PencaApp();
+    expect(app.hayPartidosFinalizados()).toBe(false);
+
+    let futureDate = new Date(Date.now() + 100000).toISOString();
+    let p = app.agregarPartido("A", "B", futureDate);
+    p.estado = "Finalizado";
+
+    expect(app.hayPartidosFinalizados()).toBe(true);
+    expect(app.obtenerPartidosFinalizados()).toContain(p);
+  });
+
+  test("save falls back to General when group is not defined in map", () => {
+    let app = new PencaApp();
+    let p = new Partido("A", "B", new Date(Date.now() + 100000), 99);
+    app.partidoList.agregarPartido(p);
+    app.save();
+    // Retrieve last save payload
+    const setItemCalls = global.localStorage.setItem.mock.calls;
+    const saved = JSON.parse(setItemCalls[setItemCalls.length - 1][1]);
+    const savedPartido = saved.partidos.find((part) => part.id === 99);
+    expect(savedPartido.grupo).toBe("General");
   });
 });
